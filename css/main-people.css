@@ -1,0 +1,23 @@
+/* people (PEOPLE 탭) */
+.pp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:34px 20px;padding:20px clamp(16px,6vw,120px) 80px;max-width:1400px;margin:0 auto}
+.pp{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;cursor:pointer;color:var(--fg);font:500 13px 'Roboto Mono','Noto Sans KR',sans-serif}
+.pp .pf{width:min(120px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--line);display:block;transition:transform .3s ease}
+.pp .pf img{width:100%;height:100%;object-fit:cover;display:block}
+.pp:hover .pf{transform:scale(1.07)}
+.pp b{font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp i{font-style:normal;color:var(--mute);font-size:11px}
+.pp.hid{opacity:.45}
+.pp-empty{text-align:center;color:var(--mute);font:500 13px/1.9 'Roboto Mono','Noto Sans KR',sans-serif;padding:90px 20px}
+.pp-sub{text-align:center;color:var(--mute);font:500 12px 'Roboto Mono','Noto Sans KR',sans-serif;margin-top:10px}
+.tabs.dv .pbtn,.pp-box .pbtn{font:500 12px 'Roboto Mono','Noto Sans KR',sans-serif;background:none;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 12px;cursor:pointer}
+.tabs.dv .pbtn:hover,.pp-box .pbtn:hover{color:var(--fg);border-color:var(--fg)}
+.tabs.dv .pname{font:700 14px 'Roboto Mono','Noto Sans KR',sans-serif;color:var(--fg);padding:0 8px;align-self:center}
+.th .pxx{position:absolute;left:8px;top:8px;width:28px;height:28px;border:0;padding:0;border-radius:50%;cursor:pointer;z-index:3;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s ease}
+.th .pxx::before,.th .pxx::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
+.th .pxx::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.th:hover .pxx{opacity:1}
+@media(hover:none){.th .pxx{opacity:.8}}
+.pp-dlg{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}
+.pp-box{background:var(--bg);color:var(--fg);border-radius:14px;max-width:760px;width:100%;max-height:82vh;overflow:auto;text-align:center;padding:26px 10px 24px}
+.pp-box p{font:700 14px 'Roboto Mono','Noto Sans KR',sans-serif;margin:0 0 6px}
+.pp-box .pp-list{padding:18px 20px 24px;gap:26px 14px}
