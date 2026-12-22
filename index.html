@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<link rel="stylesheet" href="css/view-mode.css">
+<script src="js/main-view-mode.js" charset="utf-8"></script>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var t=null;try{t=localStorage.getItem('wan_theme_v1')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<title>WAN’s GALLERY</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/thema.css">
+<link rel="stylesheet" href="css/main-field.css"><!-- main-field -->
+<link rel="stylesheet" href="css/main-delete.css"><!-- lb-delete -->
+<link rel="stylesheet" href="css/main-people.css"><!-- people -->
+</head>
+
+<body>
+<header><div class="logo">WAN’s GALLERY</div></header>
+<nav class="split"><div class="gcols"><i></i><i></i><i></i></div><div class="pn pt" id="openAll"><span class="pl">PHOTO</span><div class="tl" id="photoList"></div></div><div class="pn pt" id="openVid" hidden><span class="pl">VIDEO</span><div class="tl" id="vidList"></div></div><div class="pn pt" id="openThema"><span class="pl">THEMA</span><div class="tl" id="themaList"></div></div></nav>
+
+<section class="hero" id="hero"><div class="dots" id="dots"></div></section>
+
+<main id="rolls"></main>
+
+<footer><p>2026 WAN’s GALLERY. All rights reserved.</p><div class="theme"><button class="tmb" data-t="dark" aria-label="다크 모드"></button><button class="tmb" data-t="light" aria-label="라이트 모드"></button></div></footer>
+
+<div id="all">
+  <div class="allhead"><div class="admbar"><button class="admbtn">admin</button><button class="delbtn" hidden>delete</button></div><div class="hd"><div class="tabs" id="tabs"></div><div class="tabs dv" id="devs"></div></div><button class="close" id="closeAll">CLOSE ✕</button></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div id="vid">
+  <div class="allhead"><div class="admbar"><button class="admbtn">admin</button><button class="delbtn" hidden>delete</button></div><div class="hd"><div class="tabs" id="vtabs"></div><div class="tabs dv" id="vdevs"></div></div><button class="close" id="closeVid">CLOSE ✕</button></div>
+  <div class="grid" id="vgrid"></div>
+</div>
+
+<div id="pw"><div class="pwbox"><p>비밀번호 입력</p><small id="pwsub"></small><input type="password" id="pwin" autocomplete="off"><div class="pwmsg" id="pwmsg"></div><button id="pwok">확인</button></div></div>
+<div id="toast"></div>
+
+<div id="lb"><button class="lbs" aria-label="best"></button><button class="x" aria-label="닫기">✕</button><button class="pv" aria-label="이전"><img src="img/arrow_left.png" alt=""></button><div class="stage"><div class="grp"><div class="pic"><img alt="" draggable="false"><video controls playsinline style="display:none"></video><div class="t"></div></div><aside class="info"></aside></div></div><button class="nx" aria-label="다음"><img src="img/arrow_right.png" alt=""></button></div>
+
+<script src="photos.js" charset="utf-8"></script>
+<script src="best.js" charset="utf-8"></script>
+<script src="js/core.js" charset="utf-8"></script>
+<script src="js/lightbox.js" charset="utf-8"></script>
+<script src="js/hero.js" charset="utf-8"></script>
+<script src="js/total.js" charset="utf-8"></script>
+<script src="js/admin.js" charset="utf-8"></script>
+<!-- main-field begin -->
+<script src="js/main-config.js" charset="utf-8"></script>
+<script src="js/main-field.js" charset="utf-8"></script>
+<script src="js/main-best-tab.js" charset="utf-8"></script>
+<script src="people.js" charset="utf-8"></script><!-- people -->
+<script src="js/main-people.js" charset="utf-8"></script><!-- people -->
+<!-- main-field end -->
+<script src="js/main-delete.js"></script><!-- lb-delete -->
+</body>
+</html>
