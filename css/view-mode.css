@@ -1,0 +1,121 @@
+/* 뷰 전환 바 */
+.tabs.vm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tabs.vm .vmb {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  opacity: 0.45;
+  padding: 4px 10px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.tabs.vm .vmb.on {
+  opacity: 1;
+  font-weight: 700;
+}
+
+/* 기본 그리드 */
+[data-view="grid"] #grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+/* 메이슨리 */
+[data-view="masonry"] #grid {
+  display: block;
+  column-count: 3;
+  column-gap: 12px;
+}
+[data-view="masonry"] #grid > * {
+  break-inside: avoid;
+  margin-bottom: 12px;
+}
+@media (max-width: 768px) {
+  [data-view="masonry"] #grid { column-count: 2; }
+}
+
+/* 필름 롤 (가로 스크롤 + 스냅) */
+[data-view="film"] #grid {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 20px 12px;
+  scroll-snap-type: x mandatory;
+}
+[data-view="film"] #grid > * {
+  flex: 0 0 min(78vw, 440px);
+  scroll-snap-align: center;
+}
+
+/* 3D 카드 스와이프 (좌우 스크롤 기반 원근감) */
+[data-view="deck"] #grid {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 28px 24px;
+  perspective: 1100px;
+  scroll-snap-type: x mandatory;
+}
+[data-view="deck"] #grid > * {
+  flex: 0 0 min(72vw, 380px);
+  scroll-snap-align: center;
+  transform: rotateY(-10deg) scale(0.94);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  opacity: 0.78;
+}
+[data-view="deck"] #grid > *.is-focus {
+  transform: rotateY(0deg) scale(1.03);
+  opacity: 1;
+  z-index: 2;
+}
+
+/* 시간순 타임라인 */
+[data-view="timeline"] #grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: 26px;
+  border-left: 1px solid currentColor;
+}
+[data-view="timeline"] #grid > * {
+  position: relative;
+}
+[data-view="timeline"] #grid > *::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* 아카이브 리스트 */
+[data-view="archive"] #grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+[data-view="archive"] #grid > * {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
