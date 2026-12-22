@@ -1,0 +1,150 @@
+@property --k{syntax:'<number>';inherits:true;initial-value:1}
+@property --ey{syntax:'<length>';inherits:false;initial-value:0px}
+@property --s{syntax:'<number>';inherits:true;initial-value:1}
+/* 메인 흩뿌림 스타일 (css/main-field.css) — 아래 변수만 고쳐도 대부분의 모양이 바뀝니다 */
+:root{
+  --mf-w:clamp(135px,18vw,396px);   /* 썸네일 너비 (PC) */
+  --mf-w-m:30.6vw;                  /* 썸네일 너비 (모바일 700px 이하) */
+  --mf-radius:10px;                 /* 모서리 둥글기 */
+  --mf-hover-scale:1.2;             /* 마우스 오버 시 확대 배율 */
+  --mf-rot-time:.9s;                /* 마우스 오버 시 각도가 0 으로 펴지는 시간 */
+  --mf-slide-time:3.2s;             /* 마우스 오버 시 수평 이동 시간 */
+}
+.mf{--mfw:var(--mf-w);position:relative;height:100vh;height:100dvh;min-height:420px;overflow:hidden;isolation:isolate;background:var(--bg);user-select:none;-webkit-user-select:none}
+.mf-c{position:absolute;width:var(--mfw);left:calc(var(--px)*1%);top:calc(var(--py)*1%);transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px) + var(--ey,0px))) rotate(calc((var(--r) + var(--ra,0deg))*var(--k))) scale(var(--s));transition:--k var(--mf-rot-time) cubic-bezier(.25,.6,.2,1),--s var(--mf-rot-time) cubic-bezier(.25,.6,.2,1),translate var(--mf-slide-time) cubic-bezier(.25,.6,.2,1);border-radius:var(--mf-radius);background:rgba(128,128,128,.16);cursor:grab;user-select:none;-webkit-user-select:none;animation:mf-in .7s ease both}
+.mf-c img{border-radius:var(--mf-radius);display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;-webkit-user-drag:none}
+.mf-c:hover{--k:0;--s:var(--mf-hover-scale)}
+.mf-c:hover{translate:var(--hs,0px) 0}
+.mf-c.mv{cursor:grabbing}
+.mf-c.mf-home{transition:transform .8s cubic-bezier(.2,.7,.2,1),--k var(--mf-rot-time) cubic-bezier(.25,.6,.2,1),--s var(--mf-rot-time) cubic-bezier(.25,.6,.2,1),translate var(--mf-slide-time) cubic-bezier(.25,.6,.2,1)}
+/* 마우스 오버 시 촬영날짜 / 촬영기종 라벨 (글자는 디코드 효과) */
+.mf-tag{position:absolute;left:4.6%;top:100%;z-index:2;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .15s;transform-origin:0 0;transform:rotate(calc(-1*(var(--r) + var(--ra,0deg))*var(--k))) scale(calc(1/var(--s)))}
+.mf-tl{position:absolute;left:0;bottom:-14px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.mf-c:hover .mf-tag{opacity:1}
+.mf-tag b{padding:3px 9px 4px;background:var(--fg);color:var(--bg);font:700 17px/1.35 'Roboto Mono','Noto Sans KR',monospace;letter-spacing:0;white-space:nowrap}
+.mf-tag b:empty{display:none}
+/* 디코드 효과 중: 검은 배경이 글자 수만큼만 가로로 늘어남 (--bw 는 JS 가 계산) */
+body:not(.mf-off) .tmb.mf-dcb.mf-dcb,body:not(.mf-off) footer p.mf-dcb.mf-dcb,.mf-dcb{white-space:pre!important;background-color:transparent!important;background-image:linear-gradient(var(--dcc,var(--fg)),var(--dcc,var(--fg)))!important;background-repeat:no-repeat!important;background-position:left top!important;background-size:var(--bw,0px) 100%!important}
+/* 메뉴 호버: 기존 박스/글자 위에 반전된 면이 왼쪽에서 오른쪽으로 펼쳐지며 글자가 디코드되고, 끝나면 사라짐 */
+body:not(.mf-off) .split .pn .pl{position:relative}
+.mf-ov{position:absolute;left:0;top:0;bottom:0;width:0;box-sizing:border-box;padding:inherit;overflow:hidden;white-space:pre;font:inherit;font-style:normal;letter-spacing:inherit;text-transform:inherit;background:var(--bg);color:var(--fg);pointer-events:none;transition:opacity .18s}
+.mf-ov.out{opacity:0}
+/* 클릭 시 가운데로 모이고 주변이 밀려나는 동안의 이동 */
+.mf-c.mf-spread{transition:transform .75s cubic-bezier(.25,.7,.2,1),--k .75s cubic-bezier(.25,.7,.2,1),--s .75s cubic-bezier(.25,.7,.2,1),translate .3s}
+@keyframes mf-in{from{opacity:0}to{opacity:1}}
+/* 첫 화면에 이전 디자인이 비치지 않도록 JS 실행 전부터 적용 (JS가 실패/중단하면 body 에 mf-off 가 붙어 원래 모양) */
+body:not(.mf-off) #hero,body:not(.mf-off) #rolls{display:none}
+/* 메인 메뉴: 좌상단 세로 배치 (photo / video / thema), 로고와 연도 하위메뉴는 숨김 */
+body:not(.mf-off) header,body:not(.mf-off) .gcols,body:not(.mf-off) .split .tl{display:none}
+body:not(.mf-off) .split{position:fixed;left:clamp(16px,2.4vw,40px);top:clamp(16px,2.4vw,40px);right:auto;width:auto;height:auto;min-height:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+body:not(.mf-off) .split .pn,body:not(.mf-off) .split:hover .pn:not(:hover),body:not(.mf-off) .split .pn:hover{position:static;width:auto;height:auto;padding:0;transition:none;pointer-events:none}
+body:not(.mf-off) .split .pn::before{display:none}
+body:not(.mf-off) .split .pn .pl{display:inline-block;padding:2px 8px 4px;background:var(--fg);color:var(--bg);font:700 clamp(18px,1.6vw,24px)/1.25 'Roboto Mono','Noto Sans KR',monospace;letter-spacing:0;text-transform:lowercase;pointer-events:auto}
+body:not(.mf-off) .split .pn[hidden]{display:none}
+/* 푸터: 우하단 고정 (저작권 문구 + LIGHT / DARK 버튼) */
+body:not(.mf-off) footer{position:fixed;right:clamp(10px,1.2vw,20px);bottom:clamp(10px,1.2vw,20px);left:auto;width:auto;max-width:none;margin:0;border:0;z-index:16;display:flex;align-items:center;gap:6px}
+body:not(.mf-off) footer p,body:not(.mf-off) .tmb{margin:0;padding:3px 8px;background:var(--fg)!important;color:var(--bg);font:400 11px/1.4 'Roboto Mono',monospace;letter-spacing:.3px;filter:none!important;width:auto;height:auto;border:0}
+body:not(.mf-off) .theme{position:static;display:flex;gap:6px}
+body:not(.mf-off) .tmb[data-t=light]{order:-1}
+body:not(.mf-off) .tmb{cursor:pointer;opacity:.5}
+body:not(.mf-off) .tmb::after{content:attr(data-t);text-transform:uppercase}
+body:not(.mf-off) .tmb.mf-dec::after{content:none}
+/* 디코드 효과 시작 전에는 글자를 숨김 (JS가 없어도 1.2초 뒤에는 보임) */
+body:not(.mf-off):not(.mf-dc) .split .pl,body:not(.mf-off):not(.mf-dc) footer p,body:not(.mf-off):not(.mf-dc) .tmb{visibility:hidden;animation:mf-unhide 0s 1.2s forwards}
+@keyframes mf-unhide{to{visibility:visible}}
+:root:not([data-theme="dark"]) body:not(.mf-off) .tmb[data-t=light],:root[data-theme="dark"] body:not(.mf-off) .tmb[data-t=dark]{opacity:1}
+@media(max-width:700px){.mf{--mfw:var(--mf-w-m)}}
+@media(prefers-reduced-motion:reduce){.mf-c{animation:none;transition:none}.mf-c:hover{translate:none}}
+
+/* 서브페이지(PHOTO / VIDEO / THEMA): 좌측 메뉴와 푸터를 그대로 위에 올리고, 상단 중앙 탭을 박스 스타일로 */
+body:not(.mf-off) .split,body:not(.mf-off) footer{z-index:60}
+body:not(.mf-off) .tabs{gap:6px}
+body:not(.mf-off) .tab,body:not(.mf-off) .tabs.dv .tab{font:700 13px/1.4 'Roboto Mono','Noto Sans KR',monospace;letter-spacing:0;background:var(--ph);color:var(--bg);border:0;border-radius:0;padding:2px 8px}
+body:not(.mf-off) .tab.on,body:not(.mf-off) .tabs.dv .tab.on{background:var(--fg);color:var(--bg)}
+body:not(.mf-off) .tabs.dv{margin-top:12px}
+body:not(.mf-off) .tab[data-d="ALL"]{text-transform:lowercase}
+body:not(.mf-off) .allhead{padding-top:36px}
+body:not(.mf-off) .admbar,body:not(.mf-off) .close{display:none!important}   /* admin / CLOSE 버튼 숨김 (다시 보이게 하려면 이 줄 삭제) */
+body:not(.mf-off) .tab{position:relative}
+/* 서브페이지 상단 우측 WAN’s GALLERY (누르면 메인) */
+.mf-brand{position:absolute;right:clamp(12px,1.2vw,20px);top:36px;margin:0;padding:2px 8px;border:0;border-radius:0;background:none;color:var(--fg);font:700 13px/1.4 'Roboto Mono','Noto Sans KR',monospace;letter-spacing:0;cursor:pointer}
+/* 서브페이지 맨 아래 푸터: 고정 푸터 대신 페이지 끝(내용이 짧으면 화면 맨 아래)에 놓임 */
+body.mf-sub>footer{display:none!important}
+body:not(.mf-off) #all.open,body:not(.mf-off) #vid.open{display:flex;flex-direction:column}
+body:not(.mf-off) #all .grid,body:not(.mf-off) #vid .grid{margin:0 auto;width:100%;box-sizing:border-box}
+.mf-sf{margin-top:auto;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:0 clamp(12px,1.2vw,20px) clamp(10px,1.2vw,20px);flex:none}
+.mf-sf p{margin:0;padding:3px 8px;background:var(--fg);color:var(--bg);font:400 11px/1.4 'Roboto Mono',monospace;letter-spacing:.3px}
+.mf-sf .theme{position:static;display:flex;gap:6px}
+body:not(.mf-off) footer p,body:not(.mf-off) .mf-sf p,body:not(.mf-off) .tmb{position:relative}
+/* 서브페이지(PHOTO / VIDEO / THEMA / BEST) 썸네일 모서리 */
+.th,.vt{border-radius:var(--mf-radius,10px);overflow:hidden}
+/* 상세보기 사진 / 영상 모서리 */
+#lb .pic img,#lb .pic video{border-radius:var(--mf-radius,10px)}
+#lb .pic.zoom img{border-radius:0}
+/* 확대되는 동안에도 같은 라운딩 유지 (끝에서 갑자기 둥글어지지 않게) */
+body>img[style*="z-index:120"],body>img[style*="z-index: 120"]{border-radius:var(--mf-radius,10px)!important}
+/* 상세보기 배경 = 사진 대표 색 (main-field.js 가 --lbbg 를 정함) */
+#lb::before{background:var(--lbbg,#0c0c0c)!important;transition:opacity .8s ease,background-color .7s ease}
+/* 배경이 밝은 사진: 글자와 버튼을 검정으로 */
+#lb .info,#lb .info h3,#lb button,#lb .x,#lb .t,#lb .info dt,#lb .info dd,#lb .info .dim,#lb .info a{transition:color .6s ease,filter .6s ease}
+#lb.lb-lt .info,#lb.lb-lt .info h3,#lb.lb-lt button,#lb.lb-lt .x{color:#111}
+#lb.lb-lt .info dt,#lb.lb-lt .info dd,#lb.lb-lt .info .dim,#lb.lb-lt .info a,#lb.lb-lt .t{color:rgba(0,0,0,.55)}
+#lb.lb-lt .pv img,#lb.lb-lt .nx img,#lb.lb-lt .mbtn,#lb.lb-lt .lbs:not(.on){filter:invert(1)}
+/* 영상 썸네일 미리보기 (5초) */
+.vt .mf-vprev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:1;background:#000}
+.vt.mf-vp i{opacity:0}
+.vt i{transition:opacity .3s ease}
+/* 별 버튼: 사진 오른쪽 위 모서리 (사진과 함께 움직임) */
+#lb .pic .lbs{position:absolute!important;top:8px!important;right:8px!important;left:auto!important}
+/* 삭제 버튼: 사진 오른쪽 아래 모서리, 마우스 효과는 별 버튼과 동일 */
+#lb .pic .lbd{position:absolute!important;top:auto!important;left:auto!important;bottom:8px!important;right:8px!important;z-index:6;width:28px;height:28px;padding:0;display:grid;place-items:center;color:#fff;opacity:.9;transition:opacity .35s}
+#lb .pic .lbd:hover{opacity:1;color:#fff}
+#lb.lb-lt .pic .lbd{filter:invert(1)}
+#lb.zoomed .lbd{display:none}
+/* ---- 메인 타입 [space]: 3차원 우주 공간 ---- */
+.mf-space{perspective:1000px;perspective-origin:50% 50%}
+.mf-space .mf-c{left:0!important;top:0!important;animation:none!important;transition:none!important;translate:none!important;cursor:pointer;will-change:transform,opacity;backface-visibility:visible}
+.mf-space .mf-c:hover{translate:none!important}
+.mf-space .mf-tag{transform:scale(calc(1/var(--s,1)))}
+.mf-space .mf-c:hover .mf-tag{opacity:0}
+.mf-space .mf-c.hv .mf-tag{opacity:1}
+
+.mf-space .mf-c{pointer-events:none!important}
+.mf-types{position:fixed;left:18px;bottom:14px;z-index:60;display:flex;gap:12px;font:700 10px/1 'Roboto Mono','Noto Sans KR',monospace}
+.mf-types button{padding:4px 0;border:0;border-radius:0;background:transparent;color:inherit;opacity:.35;cursor:pointer;font:inherit;letter-spacing:.02em}
+.mf-types button:hover{opacity:.8}
+.mf-types button.on{opacity:1;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px}
+body.mf-off .mf-types{display:none}
+.mf-reload{position:fixed;right:18px;top:14px;z-index:60;padding:4px 0;border:0;background:transparent;color:inherit;opacity:.35;cursor:pointer;font:700 10px/1 'Roboto Mono','Noto Sans KR',monospace;letter-spacing:.02em}
+.mf-reload:hover{opacity:.8}
+body.mf-off .mf-reload{display:none}
+
+/* 상세보기 화살표 / 닫기 */
+#lb .pv svg,#lb .nx svg{display:block;width:40px;height:auto;overflow:visible}
+#lb .x svg{display:block;width:50px;height:50px;overflow:visible}
+#lb .x{padding:16px;font-size:0;line-height:0}
+
+.mf-space .mf-dot{position:absolute;left:0;top:0;display:block;border-radius:50%;box-sizing:border-box;pointer-events:none;will-change:transform,opacity;opacity:0}
+
+/* 메인 타입 C (커버플로) */
+.mf-cover{perspective:1500px;perspective-origin:50% 48%}
+.mf-cover .mf-c{pointer-events:auto!important;cursor:pointer;transform-origin:50% 50%}
+.mf-cover .mf-c img{height:100%;aspect-ratio:auto}
+.mf-cover .mf-c.cur .mf-tag{opacity:1}
+.mf-cover .mf-c:hover .mf-tag{opacity:0}
+.mf-cover .mf-c.cur:hover .mf-tag{opacity:1}
+.mf-cover .mf-tag{display:none!important}
+.mf-cover .mf-c,.mf-cover .mf-c img{border-radius:0!important}
+.mf-cover .mf-c.hov .mf-tag{opacity:1}
+.mf-cover.mf-hovering .mf-c.cur:not(.hov) .mf-tag{opacity:0}
+
+.mf-cover .mf-c.hov .mf-tag{opacity:1}
+
+/* 메인 타입 D (지구본, Canvas) */
+.mf-globe .mf-c{display:none!important}
+.mf-globe-cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+.mf-gtag{position:fixed;left:0;top:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .15s}
+.mf-gtag b{display:block;width:max-content;padding:3px 9px 4px;background:var(--fg);color:var(--bg);font:700 17px/1.35 'Roboto Mono','Noto Sans KR',monospace;white-space:nowrap;margin-left:var(--gl,0px);margin-top:-15px}
+.mf-gtag b+b{margin-top:5px}
+.mf-gtag b:empty{display:none}
+body.mf-off .mf-gtag{display:none}
